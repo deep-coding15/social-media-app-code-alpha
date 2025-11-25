@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - SocialApp</title>
+    <link rel="stylesheet" href="/stylesheets/login.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+</head>
+
+<body>
+    
+    <div class="background"></div>
+    
+    <div class="header">
+        <div class="avatar">S</div>
+        <h1>SocialApp</h1>
+        <p class="subtitle">Connectez-vous avec vos amis et le monde</p>
+    </div>
+    
+    <%- include('partials/messages') %>
+
+    <div class="card">
+        <h2>Connectez vous !</h2>
+        <p class="subtext">Connectez-vous pour continuer</p>
+
+        <form action="/auth/login" method="POST">
+
+            <label>Email</label>
+            <div class="input-group">
+                <i class="ri-mail-line"></i>
+                <input type="email" name="email" placeholder="votre@email.com" required>
+            </div>
+
+            <label>Mot de passe</label>
+            <div class="input-group">
+                <i class="ri-lock-line"></i>
+                <input type="password" name="password" placeholder="••••••••" required>
+                <i class="ri-eye-line eye"></i>
+            </div>
+
+            <div class="forgot">
+                <a href="#">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="btn">Se connecter</button>
+
+            <p class="register">
+                Vous n'avez pas de compte ?
+                <a href="/auth/register">Créer un compte</a>
+            </p>
+
+            <hr>
+
+            <p class="demo-title">Comptes de démonstration :</p>
+
+            <div class="demo-box">
+                <i class="ri-user-line"></i>
+                marie@demo.com — <strong>demo123</strong>
+            </div>
+        </form>
+    </div>
+
+    <p class="footer">
+        En vous connectant, vous acceptez nos conditions d'utilisation
+    </p>
+
+</body>
+</html>

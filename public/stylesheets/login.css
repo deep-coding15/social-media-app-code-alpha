@@ -1,0 +1,162 @@
+/* Background */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6d5dfc, #da4ffc);
+    color: #333;
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+/* Header section */
+.header {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    background: white;
+    color: #555;
+    border-radius: 50%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px #0002;
+}
+
+.subtitle {
+    margin-top: 5px;
+    color: #eee;
+}
+
+/* Card */
+.card {
+    width: 420px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #0002;
+    text-align: left;
+}
+
+.card h2 {
+    text-align: center;
+}
+
+.subtext {
+    text-align: center;
+    color: #777;
+    margin-top: -10px;
+}
+
+/* Inputs */
+label {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.input-group {
+    background: #f4f4f4;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    border-radius: 7px;
+    margin-top: 5px;
+}
+
+.input-group i {
+    margin-right: 10px;
+    color: #777;
+}
+
+.input-group .eye {
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.input-group input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+}
+
+/* Forgot password */
+.forgot {
+    text-align: right;
+    margin-top: 5px;
+}
+
+.forgot a {
+    font-size: 13px;
+    color: #4a4aff;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    background: black;
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Register text */
+.register {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.register a {
+    color: #4a4aff;
+}
+
+/* Demo accounts */
+hr {
+    margin: 20px 0;
+}
+
+.demo-title {
+    text-align: center;
+    color: #777;
+}
+
+.demo-box {
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.demo-box i {
+    margin-right: 6px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #eee;
+    font-size: 13px;
+}

@@ -1,0 +1,281 @@
+📌 CodeAlpha Social Media — Mini Réseau Social (Full Stack Project)
+
+Ce projet est développé dans le cadre de l’internship CodeAlpha – Full Stack Development.
+Il s’agit d’un mini réseau social complet, construit avec :
+
+Node.js / Express.js
+
+MongoDB + Mongoose
+
+EJS (Embedded JavaScript Templates) pour le rendu frontend
+
+MVC Architecture
+
+L’objectif est de simuler un vrai réseau social avec profils, posts, likes, commentaires, followers, etc.
+
+🚀 Fonctionnalités principales
+👤 Authentification
+
+Inscription
+
+Connexion
+
+Sessions utilisateurs
+
+Middleware d’authentification
+
+📝 Posts
+
+Création de posts
+
+Fil d’actualité (feed)
+
+Détail d’un post
+
+Timestamps automatiques
+
+💬 Commentaires
+
+Commenter un post
+
+Affichage des commentaires
+
+Suppression logique (soft delete)
+
+❤️ Likes
+
+Liker / Unliker un post
+
+Empêcher le double-like grâce à un index unique
+
+👥 Follow System
+
+Suivre un utilisateur
+
+Se désabonner
+
+Empêcher de follow 2 fois la même personne
+
+Afficher followers / following
+
+📎 Fichiers attachés
+
+Import de fichiers (images, documents)
+
+Association à un post et à un user
+
+🎨 Frontend EJS
+
+Templates modulaires
+
+Partials réutilisables (head.ejs, navbar.ejs, footer.ejs)
+
+Formulaire de création de post
+
+Affichage dynamique du content
+
+🏗 Architecture du Projet
+codealpha-social-media/
+│── backend/
+│   ├── server.js
+│   ├── config/
+│   │    └── db.js
+│   ├── routes/
+│   │    ├── authRoutes.js
+│   │    ├── postRoutes.js
+│   │    ├── userRoutes.js
+│   ├── controllers/
+│   │    ├── authController.js
+│   │    ├── postController.js
+│   │    ├── userController.js
+│   ├── models/
+│   │    ├── User.js
+│   │    ├── Post.js
+│   │    ├── Comment.js
+│   │    ├── Like.js
+│   │    ├── Follow.js
+│   │    ├── Attach.js
+│   ├── middleware/
+│   │    └── authMiddleware.js
+│   ├── views/
+│   │    ├── index.ejs
+│   │    ├── login.ejs
+│   │    ├── register.ejs
+│   │    ├── profile.ejs
+│   │    ├── postDetails.ejs
+│   │    └── partials/
+│   │         ├── head.ejs
+│   │         ├── navbar.ejs
+│   │         └── footer.ejs
+│   └── public/
+│        ├── css/
+│        │    └── styles.css
+│        ├── js/
+│        │    └── app.js
+│        └── uploads/
+│
+└── README.md
+
+🗄 Modélisation de la Base de Données (Mongoose)
+
+La base suit un design professionnel, sans redondance, et scalable.
+
+✔ User
+
+firstname, lastname
+
+description
+
+gender (enum)
+
+photoURL
+
+status (active/inactive/blocked)
+
+timestamps automatiques
+
+✔ Post
+
+owner (référencé vers User)
+
+message
+
+timestamps
+
+✔ Comment
+
+contenu
+
+user
+
+post
+
+deletedAt (soft delete)
+
+✔ Like
+
+user
+
+post
+
+index({ user:1, post:1 }, { unique:true })
+
+✔ Follow
+
+follower
+
+following
+
+index unique
+
+✔ Attach
+
+name
+
+fileURL
+
+user
+
+post
+
+Tous les modèles ont timestamps: true pour une meilleure auditabilité.
+
+⚙️ Installation & Exécution
+1️⃣ Cloner le projet
+git clone https://github.com/your-username/CodeAlpha_SocialMedia.git
+cd CodeAlpha_SocialMedia
+
+2️⃣ Installer les dépendances
+npm install
+
+3️⃣ Créer un fichier .env
+MONGO_URI=mongodb://localhost:27017/socialmedia
+SESSION_SECRET=codealpha_secret_key
+PORT=4000
+
+4️⃣ Lancer le serveur
+npm start
+
+5️⃣ Ouvrir l’application
+http://localhost:4000/
+
+🧱 Architecture logique (MVC)
+
+Model → Mongoose (User, Post, Comment, Like…)
+
+View → EJS (templates dynamiques)
+
+Controller → logique métier
+
+Routes → structure des endpoints
+
+Public → assets statiques
+
+Cette architecture permet :
+
+évolutivité
+
+modularité
+
+séparation claire des responsabilités
+
+maintenance facile
+
+✨ Pages Frontend EJS
+Page	Description
+index.ejs	Fil d’actualité
+login.ejs	Connexion
+register.ejs	Inscription
+profile.ejs	Profil utilisateur
+postDetails.ejs	Page d’un post
+partials/*	Templates réutilisables
+🧪 Fonctionnement technique
+Authentification
+
+Sessions
+
+Middleware authMiddleware.js
+
+Protection des routes
+
+Feed
+
+Tri par date
+
+population populate("owner")
+
+Likes & Follows
+
+gestion par tables externes
+
+contrainte d’unicité pour éviter les doublons
+
+Uploads
+
+dossiers centralisés /public/uploads
+
+🏁 Objectif CodeAlpha
+
+Ce projet permet de valider les compétences full stack suivantes :
+
+Gestion d’une API REST Express.js
+
+Modélisation propre MongoDB
+
+Backend avec contrôleurs modulaires
+
+Frontend dynamique avec EJS
+
+Authentification + sessions
+
+CRUD complexes (posts, commentaires, likes)
+
+Architecture MVC professionnelle
+
+Déploiement potentiel (Render / Vercel + MongoDB Atlas)
+
+👨‍💻 Auteur
+
+Nalova Nana
+2ème année Génie Informatique — ENSA
+Stagiaire Full Stack Developer @ CodeAlpha

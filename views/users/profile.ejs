@@ -1,0 +1,69 @@
+<%- include("../partials/head") %>
+
+<link rel="stylesheet" href="/stylesheets/profilUser.css">
+<header>
+  <h1>SocialApp</h1>
+  <nav>
+    <a href="#">Déconnexion</a>
+  </nav>
+</header>
+
+<div class="profile-card fade-in">
+  <div class="profile-banner"></div>
+  <div class="avatar">M</div>
+  <div class="info">
+    <h2>Marie Dubois</h2>
+    <p>@mariedubois</p>
+    <p>Développeuse web passionnée 💻 | Amoureuse du café ☕</p>
+    <p>📍 Paris, France — Inscrite en Janvier 2023</p>
+    <div class="stats">
+      <p><strong>3</strong> Abonnements</p>
+      <p><strong>4</strong> Abonnés</p>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active">Publications</div>
+  <div class="tab">J'aime (4)</div>
+</div>
+
+<div class="post-card slide-up">
+  <div class="post-header">
+    <div class="post-avatar">M</div>
+    <div>
+      <strong>Marie Dubois</strong><br>
+      <small>Il y a 2h</small>
+    </div>
+  </div>
+  <p>Journée productive ! Enfin terminé ce bug qui me prenait la tête depuis 2 jours 🧩✅ Temps de célébrer avec un bon café !</p>
+  <img class="post-img" src="/mnt/data/ba999b53-3f01-429d-8200-c678fdf836c3.png" alt="Café" />
+</div>
+
+<footer style="display: flex; flex-wrap: wrap;">
+    <div>
+        <button type="submit" name="action" value="Accueil">🏠<br>Accueil</button>
+    </div>
+    <div>
+        <button type="submit" name="action" value="Créer">➕<br>Créer</button>
+    </div>
+    <div>       
+        <button type="submit" name="action" value="Découvrir">🔍<br>Découvrir</button>
+    </div>
+    <div>
+        <button type="submit" name="action" value="Profil">👤<br>Profil</button>
+    </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+
+<%- include("../partials/footer") %>
