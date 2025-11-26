@@ -1,8 +1,10 @@
-const Post = require("../models/Post");
+const PostService = require('../services/postService');
 
 exports.feed = async (req, res) => {
-    const posts = await Post.find().populate("owner").sort({ createdAt: -1 });
-    res.render("index", { posts, user: req.session.user });
+    const posts = await PostService.findAllPostsWithDetails();
+    //(await posts).sort({ createdAt: -1 });
+    console.log('posts:', posts);
+    res.render("feed", { posts, user: req.session.user, title: "feed" });
 };
 
 exports.createPost = async (req, res) => {
@@ -14,6 +16,10 @@ exports.createPost = async (req, res) => {
 };
 
 exports.singlePost = async (req, res) => {
-    const post = await Post.findById(req.params.id).populate("owner");
+    const post = await Post.findById(req.params.id).populate("owner").populate("attach");
     res.render("postDetails", { post });
 };
+
+exports.updatePost = async (req, res) => {
+    const updated = await Pos
+}

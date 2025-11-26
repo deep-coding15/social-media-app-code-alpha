@@ -1,0 +1,91 @@
+<!-- <!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialApp</title>
+
+    
+</head>
+
+<body>
+ -->
+    <%- include('partials/head') %>
+    <link rel="stylesheet" href="/stylesheets/feed.css">
+    <nav>
+        <div>SocialApp</div>
+        <div class="right">
+            <a href="#">❤️</a>
+            <a href="#">Déconnexion</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="feed-header">
+            <h2>Fil d'actualité</h2>
+            <p>Découvrez les dernières publications</p>
+        </div>
+        <% posts.forEach(post=> { %>
+            <!-- POST 1 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar">L</div>
+                    <div>
+                        <strong>
+                            <%= post.owner.firstname %>
+                                <%= post.owner.lastname %>
+                        </strong><br>
+                        <span style="font-size:14px; color:#777;">Il y a 2h</span>
+                    </div>
+                </div>
+
+                <div class="post-content">
+                    <%= post.message %>
+                </div>
+
+<!--                 <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200" alt="Workspace">
+ -->            <% if(post.attach){ %>
+                <img src="<%= post.attach.fileUrl%>" alt="">
+                <% } %>
+
+                <div class="post-footer">
+                    <% const likeCount=Array.isArray(post.like) ? post.like.length : 0; %>
+                    <span class="likes-count">
+                        <%= likeCount %> likes
+                    </span>
+                    <% const commentCount=Array.isArray(post.comment) ? post.comment.length : 0; %>
+                        <span><%= commentCount %> commentaires</span>
+                </div>
+
+                <div class="actions">
+                    <div class="action-btn like-btn">❤️ J'aime</div>
+                    <div class="action-btn">💬 Commenter</div>
+                </div>
+            </div>
+
+            <% }); %>
+
+    </div>
+
+    <script>
+        // Gestion du bouton J’aime
+        document.querySelectorAll(".like-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                btn.classList.toggle("liked");
+
+                const footer = btn.closest(".post").querySelector(".likes-count");
+                let likes = parseInt(footer.textContent);
+
+                if (btn.classList.contains("liked")) {
+                    likes++;
+                } else {
+                    likes--;
+                }
+
+                footer.textContent = likes + " likes";
+            });
+        });
+    </script>
+<%- include('partials/footer')%>
