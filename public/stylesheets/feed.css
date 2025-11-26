@@ -24,6 +24,7 @@ nav .right a {
 .container {
     width: 60%;
     margin: 25px auto;
+    margin-bottom: 100px;
 }
 
 .feed-header {

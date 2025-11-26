@@ -1,4 +1,8 @@
 const Post = require('../models/Post');
+const User = require('../models/User');
+const Comment = require('../models/Comment');
+const Attach = require('../models/Attach');
+const Like = require('../models/Like');
 
 class PostService {
     static async createPost(data) {
@@ -14,7 +18,7 @@ class PostService {
     }
 
     static async findAllPostsWithDetails(){
-        return await Post.find().populate('owner').populate('attach').populate("comment").populate("like");
+        return await Post.find().populate('owner').populate('attachs').populate("comments").populate("likes");
     }
 
     static async updatePost(id, data) {

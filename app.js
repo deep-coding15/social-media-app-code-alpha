@@ -9,6 +9,7 @@ var connectDB = require('./config/database');
 // ajout : session + passport
 const flash = require("connect-flash")
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 //const passport = require('passport');
 const passport = require('./middleware/passport-config'); // configure strategies
 
@@ -25,7 +26,8 @@ app.set('view engine', 'ejs');
 
 app.use(logger('dev'));
 app.use(express.json()); // Middleware pour parser le JSON
-app.use(express.urlencoded({ extended: false }));
+//app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(express.static('public'));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -39,6 +41,11 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'codealpha_secret_key',
   resave: false,
   saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: 'mongodb+srv://user1:fPQB5O1dzhXyySwJ@internships.y8f7os1.mongodb.net/social-media-code-alpha?appName=internships',
+    ttl: 14 * 24 * 60 * 60, // Durée de vie de la session (14 jours)
+    autoRemove: 'native'
+  }),
   cookie: { secure: false } // en dev ; en prod passez secure: true si HTTPS
 }));
 
@@ -60,10 +67,17 @@ app.use(passport.session());
 app.use((req, res, next) => {
   res.locals.success = req.flash('success');
   res.locals.error = req.flash('error');
+  //console.log('session user: ', req.session.passport.user);
+  //console.log('userrrr: ', req.user);
+  res.locals.user = req.user;
   next();
 });
 
 connectDB(); // Connexion à MongoDB Atlas
+app.use((req, res, next) => {
+  //console.log('SESSION?', req.session);
+  next();
+});
 
 app.get("/test", (req, res) => {
   req.flash("success", "Flash fonctionne !");

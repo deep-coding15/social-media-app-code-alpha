@@ -10,10 +10,10 @@ exports.showRegister = (req, res) => {
     res.render("register");
 };
 
-exports.login = (req, res) => {
-    req.session.user = { firstname: "Test", lastname: "User" };
+/* exports.login = (req, res) => {
+    req.session.user = user;  // user vient de Mongo (mongoose)
     res.redirect("/posts");
-};
+}; */
 
 exports.register = async (req, res) => {
     const {

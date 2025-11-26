@@ -1,3 +1,40 @@
+<style>
+    nav {
+        margin-top: 80px;
+    }
+    nav.bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        border-top: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    nav.bottom-nav a {
+        text-decoration: none;
+        color: #555;
+        font-size: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+    }
+
+    nav.bottom-nav a.active {
+        color: #6c5dd3;
+    }
+</style>
+<nav class="bottom-nav">
+    <a href="/posts" class="active">🏠<span>Accueil</span></a>
+    <a href="#">🔍<span>Découvrir</span></a>
+    <a href="/posts/create">➕<span>Créer</span></a>
+    <a href="#">👤<span>Profil</span></a>
+</nav>
 <script src="/javascripts/app.js"></script>
 </body>
+
 </html>

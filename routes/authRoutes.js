@@ -9,12 +9,12 @@ const passport = require('../middleware/passport-config');
     failureFlash: true
 })); */
 router.get('/', (req, res) => res.redirect('/auth/login'));
-router.get('/login', (req, res) => res.render('login'));
+router.get('/login', (req, res) => res.render('login', {title: "Connexion - SocialApp"}));
 router.get("/register", (req, res) => res.render('register'));
 router.post('/login',
     passport.authenticate('local', 
     { 
-        successRedirect: "/dashboard",
+        successRedirect: "/posts",
         failureRedirect: '/login', 
         failureMessage: true 
     })

@@ -7,30 +7,72 @@ a {
   color: #00B7FF;
 }
 
+/* Pour le header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header a.logo {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  color: #2c3e50;
+}
+
+header .actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+}
+
+header .actions a {
+  text-decoration: none;
+  color: #555;
+}
+
+
 /* Pour les messages flash */
 .flash-message {
-    padding: 15px;
-    border-radius: 6px;
-    margin-bottom: 15px;
-    font-size: 14px;
-    animation: fadeOut 5s forwards;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  animation: fadeOut 5s forwards;
 }
 
 .alert-success {
-    background-color: #d1f7d6;
-    color: #0f7a12;
-    border-left: 4px solid #0f7a12;
+  background-color: #d1f7d6;
+  color: #0f7a12;
+  border-left: 4px solid #0f7a12;
 }
 
 .alert-error {
-    background-color: #f8d7da;
-    color: #721c24;
-    border-left: 4px solid #721c24;
+  background-color: #f8d7da;
+  color: #721c24;
+  border-left: 4px solid #721c24;
 }
 
 /* animation pour disparaitre */
 @keyframes fadeOut {
-    0% { opacity: 1; }
-    80% { opacity: 1; }
-    100% { opacity: 0; display: none; }
+  0% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    display: none;
+  }
 }

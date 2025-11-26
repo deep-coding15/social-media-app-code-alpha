@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheets/createPost.css">
+    </head>
+
+    <body>
+
+        <div class="create-post">
+            <div class="create-post-header">Créer une publication</div>
+
+            <form action="/posts/create" method="post" id="form">
+                <input type="hidden" name="owner" id="owner" value="<%= user._id %>">
+                <div class="post-input">
+                    <img src="https://via.placeholder.com/40" alt="Avatar" class="avatar">
+                    <textarea placeholder="Quoi de neuf ?" name="message"></textarea>
+                </div>
+                <div class="post-actions">
+                    <div class="media-buttons">
+                        <span>
+                            <i class="fa-solid fa-image"></i>
+                            <input type="file" id="image" name="image" accept="image/*">
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-video"></i>
+                            <input type="file" id="video" name="video"
+                                accept="video/mp4, video/mkv, video/x-m4v, video/*">
+                        </span>
+                    </div>
+                    <button type="submit" class="publish-button">Publier</button>
+                </div>
+            </form>
+        </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+
+                // Exemple JS simple pour le bouton publier
+                const publishBtn = document.querySelector('.publish-button');
+                const textarea = document.querySelector('textarea');
+
+                publishBtn.addEventListener('click', () => {
+                    const content = textarea.value.trim();
+                    if (!content) {
+                        e.preventDefault();
+                        alert('Veuillez écrire quelque chose avant de publier.');
+                    }
+                });
+
+                const form = document.getElementById('form');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault()
+
+                    const formData = new FormData(form);
+
+                    const url = '/posts/create';
+                    fetch(url, {
+                        "method": "POST",
+                        "body": formData
+                    })
+                        .then(res => {
+                            console.log(res);
+                            window.location.href = res.url;
+                            res.json();
+                        })
+                        .then(data => {
+                            if(data.success)
+                                showNotification(success);
+                            else
+                            console.log('data: ', data);
+                        });
+                });
+            });
+
+        </script>
+        <%- include('../partials/footer') %>
