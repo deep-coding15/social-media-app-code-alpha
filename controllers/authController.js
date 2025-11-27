@@ -77,7 +77,7 @@ exports.register = async (req, res) => {
                 return res.redirect('/auth/login');
             }
             
-            return res.redirect('/user/profile');
+            return res.redirect('/user/profile', {title: 'Profile'});
         });
     } catch(error) {
         console.log(error);
@@ -87,7 +87,12 @@ exports.register = async (req, res) => {
     //res.redirect("/login");
 };
 
-exports.logout = (req, res) => {
-    req.session.destroy();
-    res.redirect("/auth/login");
+
+exports.logout = (req, res, next) => {
+    req.logout((err) => {
+        if (err) return next(err);
+        req.session.destroy(() => {
+            res.redirect('/auth/login');
+        });
+    });
 };

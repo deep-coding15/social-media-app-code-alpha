@@ -8,17 +8,23 @@
         <%= title %>
     </title>
     <link rel="stylesheet" href="/stylesheets/style.css">
-<!--     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
- -->    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <header>
-        <a href="#" class="logo">SocialApp</a>
-        <div class="actions">
-            <a href="#">❤️</a>
-            <a href="#">Déconnexion</a>
-        </div>
-    </header>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
 </head>
 
 <body>
-    <%- include('messages') %>
+
+    <header>
+        <a href="/" class="logo">SocialApp</a>
+        <div class="actions">
+            <% if (user) { %>
+                <a href="#">❤️</a>
+                <a href="/auth/logout">Déconnexion</a>
+                <% } else { %>
+                    <a href="/auth/login">Connexion</a>
+                    <% } %>
+        </div>
+    </header>
+
+    <% /* console.log('userH: ', user); */ %>
+
+<%- include('messages') %>

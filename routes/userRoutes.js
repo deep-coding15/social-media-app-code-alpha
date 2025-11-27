@@ -10,7 +10,7 @@ router.get('/', async (req, res) => {
     res.render('index', {title: 'Expresse'})
 });
 
-router.get('/profile', (req, res) => res.render('users/profile'));
+router.get('/profile/:id', (req, res) => res.render('users/profile', {title: 'Profile'}));
 router.get("/:id", authMiddleware, userController.profile);
 
 module.exports = router;

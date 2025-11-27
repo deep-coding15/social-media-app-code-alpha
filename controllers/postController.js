@@ -6,7 +6,7 @@ exports.feed = async (req, res) => {
     const posts = await PostService.findAllPostsWithDetails();
     //(await posts).sort({ createdAt: -1 });
     //console.log('posts:', posts);
-    res.render("posts/feed", { posts, user: req.session.user, title: "feed" });
+    res.render("posts/feed", { posts, title: "feed" });
 };
 
 exports.createPost = async (req, res) => {
@@ -18,8 +18,10 @@ exports.createPost = async (req, res) => {
             owner: req.body.owner,
             message: req.body.message,
             // Utilisez req.files si vous gérez des uploads réels:
-            image: req.files && req.files.image ? req.files.image[0].path : null,
-            video: req.files && req.files.video ? req.files.video[0].path : null
+            attachs: [
+                req.files && req.files.image ? req.files.image[0].path : null,
+                req.files && req.files.video ? req.files.video[0].path : null
+            ]
         };
 
         const post = await PostService.createPost(postData);

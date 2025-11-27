@@ -15,8 +15,8 @@ router.post('/login',
     passport.authenticate('local', 
     { 
         successRedirect: "/posts",
-        failureRedirect: '/login', 
-        failureMessage: true 
+        failureRedirect: '/auth/login', 
+        failureFlash: true 
     })
 );
 

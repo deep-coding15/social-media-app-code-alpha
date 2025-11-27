@@ -67,9 +67,8 @@ app.use(passport.session());
 app.use((req, res, next) => {
   res.locals.success = req.flash('success');
   res.locals.error = req.flash('error');
-  //console.log('session user: ', req.session.passport.user);
-  //console.log('userrrr: ', req.user);
   res.locals.user = req.user;
+  res.locals.session = req.session;
   next();
 });
 
@@ -87,8 +86,14 @@ app.get("/test", (req, res) => {
 app.use('/', indexRouter);
 app.use('/auth', authRouter);
 app.use('/posts', postRouter);
-app.use('/user', userRouter);
+//app.use('/user', userRouter);
 app.use('/users', userRouter);
+
+app.use((req, res, next) => {
+  console.log('SESSION:', req.session);
+  console.log('USER:', req.user);
+  next();
+});
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {

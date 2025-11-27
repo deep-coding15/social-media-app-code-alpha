@@ -29,10 +29,11 @@
     }
 </style>
 <nav class="bottom-nav">
+    <% /* console.log('user: ', user); */ %>
     <a href="/posts" class="active">🏠<span>Accueil</span></a>
     <a href="#">🔍<span>Découvrir</span></a>
     <a href="/posts/create">➕<span>Créer</span></a>
-    <a href="#">👤<span>Profil</span></a>
+    <a href="/users/profile/<%= user._id %>">👤<span>Profil</span></a>
 </nav>
 <script src="/javascripts/app.js"></script>
 </body>
