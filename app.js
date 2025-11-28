@@ -90,8 +90,8 @@ app.use('/posts', postRouter);
 app.use('/users', userRouter);
 
 app.use((req, res, next) => {
-  console.log('SESSION:', req.session);
-  console.log('USER:', req.user);
+  /* console.log('SESSION:', req.session);
+  console.log('USER:', req.user); */
   next();
 });
 

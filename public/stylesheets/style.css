@@ -39,6 +39,11 @@ header .actions a {
   color: #555;
 }
 
+main {
+  margin: 20px;
+  margin-bottom: 80px;
+}
+
 
 /* Pour les messages flash */
 .flash-message {

@@ -6,8 +6,19 @@ const User = require('../services/userService');
 
 router.get('/', async (req, res) => {
     const users = await User.getAllUsers();
-    res.json({users});
-    res.render('index', {title: 'Expresse'})
+    //res.json({users});
+    res.render('users/discover', {
+        title: 'Discover', 
+        users
+    });
+});
+
+router.get('/discover', async (req, res) => {
+    const users = await User.getAllUsers();
+    res.render('users/discover', {
+        title: 'Discover', 
+        users
+    });
 });
 
 router.get('/profile/:id', (req, res) => res.render('users/profile', {title: 'Profile'}));

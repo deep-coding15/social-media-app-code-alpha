@@ -2,15 +2,15 @@
 
 <link rel="stylesheet" href="/stylesheets/profilUser.css">
 
-
+<% console.log('use : ', user) %>
 <div class="profile-card fade-in">
   <div class="profile-banner"></div>
   <div class="avatar">M</div>
   <div class="info">
-    <h2>Marie Dubois</h2>
-    <p>@mariedubois</p>
-    <p>Développeuse web passionnée 💻 | Amoureuse du café ☕</p>
-    <p>📍 Paris, France — Inscrite en Janvier 2023</p>
+    <h2><%= user.firstname %> <%= user.lastname %></h2>
+    <p>@<%= user.username %></p>
+    <p><%= user.bio %></p>
+    <p>📍 <%= user.location %>, — Inscrite en <%= user.dateSouscription %></p>
     <div class="stats">
       <p><strong>3</strong> Abonnements</p>
       <p><strong>4</strong> Abonnés</p>
@@ -35,7 +35,7 @@
   <img class="post-img" src="/mnt/data/ba999b53-3f01-429d-8200-c678fdf836c3.png" alt="Café" />
 </div>
 
-<footer style="display: flex; flex-wrap: wrap;">
+<!-- <footer style="display: flex; flex-wrap: wrap;">
     <div>
         <button type="submit" name="action" value="Accueil">🏠<br>Accueil</button>
     </div>
@@ -48,7 +48,7 @@
     <div>
         <button type="submit" name="action" value="Profil">👤<br>Profil</button>
     </div>
-</footer>
+</footer> -->
 
 <script>
   const tabs = document.querySelectorAll('.tab');
