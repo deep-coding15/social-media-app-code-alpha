@@ -21,6 +21,7 @@ router.get('/discover', async (req, res) => {
     });
 });
 
+
 router.get('/profile/:id', (req, res) => res.render('users/profile', {title: 'Profile'}));
 router.get("/:id", authMiddleware, userController.profile);
 

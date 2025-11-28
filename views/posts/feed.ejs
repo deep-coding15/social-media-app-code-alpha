@@ -1,78 +1,138 @@
 <link rel="stylesheet" href="/stylesheets/feed.css">
 <%- include('../partials/head') %>
-    
+
 <!-- Affiche l'objet user complet à des fins de débogage si nécessaire -->
 <pre><% /* JSON.stringify(user, null, 2) */ %></pre>
 
 
-    <div class="container">
+<div class="container">
 
-        <div class="feed-header">
-            <h2>Fil d'actualité</h2>
-            <p>Découvrez les dernières publications</p>
-        </div>
-        <% posts.forEach(post=> { %>
-            <!-- POST 1 -->
-            <div class="post">
-                <div class="post-header">
-                    <div class="avatar">L</div>
-                    <div>
-                        <strong>
-                            <%= post.owner.firstname %>
-                                <%= post.owner.lastname %>
-                        </strong><br>
-                        <span style="font-size:14px; color:#777;">Il y a 2h</span>
-                    </div>
-                </div>
-
-                <div class="post-content">
-                    <%= post.message %>
-                </div>
-
-                <!--                 <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200" alt="Workspace">
- -->
-                <% if(post.attach){ %>
-                    <img src="<%= post.attach.fileUrl%>" alt="">
-                    <% } %>
-
-                        <div class="post-footer">
-                            <% const likeCount=Array.isArray(post.like) ? post.like.length : 0; %>
-                                <span class="likes-count">
-                                    <%= likeCount %> likes
-                                </span>
-                                <% const commentCount=Array.isArray(post.comment) ? post.comment.length : 0; %>
-                                    <span>
-                                        <%= commentCount %> commentaires
-                                    </span>
-                        </div>
-
-                        <div class="actions">
-                            <div class="action-btn like-btn">❤️ J'aime</div>
-                            <div class="action-btn">💬 Commenter</div>
-                        </div>
-            </div>
-
-            <% }); %>
-
+  <div class="feed-header">
+    <h2>Fil d'actualité</h2>
+    <p>Découvrez les dernières publications</p>
+  </div>
+  <%- console.log(posts);%>
+  <% posts.forEach(post=> { %>
+  <!-- POST 1 -->
+  <div class="post">
+    <div class="post-header">
+      <div class="avatar">L</div>
+      <div>
+        <strong>
+          <%= post.owner.firstname %>
+          <%= post.owner.lastname %>
+        </strong><br>
+        <span style="font-size:14px; color:#777;">Il y a 2h</span>
+      </div>
     </div>
 
-    <script>
-        // Gestion du bouton J’aime
-        document.querySelectorAll(".like-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                btn.classList.toggle("liked");
+    <div class="post-content">
+      <%= post.message %>
+    </div>
 
-                const footer = btn.closest(".post").querySelector(".likes-count");
-                let likes = parseInt(footer.textContent);
+    <!--                 <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200" alt="Workspace">
+ -->
+    <% if(post.attach){ %>
+    <img src="<%= post.attach.fileUrl%>" alt="">
+    <% } %>
 
-                if (btn.classList.contains("liked")) {
-                    likes++;
-                } else {
-                    likes--;
-                }
+    <div class="post-footer">
+      <% const likeCount=Array.isArray(post.likes) ? post.likes.length : 0; %>
+      <span class="likes-count">
+        <%= likeCount %> likes
+      </span>
+      <% const commentCount=Array.isArray(post.comments) ? post.comments.length : 0; %>
+      <span>
+        <%= commentCount %> commentaires
+      </span>
+    </div>
 
-                footer.textContent = likes + " likes";
-            });
+    <div class="actions">
+      <div class="action-btn like-btn <%= post.likes.some(l => l.user.equals(user._id)) ? 'liked' : '' %>" data-postid="<%= post._id %>">
+        ❤️ J'aime
+      </div>
+
+<!--       <div class="action-btn like-btn" data-postId="<%=post._id%>">❤️ J'aime</div>
+ -->      <div class="action-btn">💬 Commenter</div>
+    </div>
+  </div>
+
+  <% }); %>
+
+</div>
+<style>
+  .like-btn.liked {
+    color: #1877f2;
+  }
+</style>
+<script>
+  const user = <%- JSON.stringify(user) %>;
+
+  // Gestion du bouton J’aime
+  async function like() {
+    document.querySelectorAll(".like-btn").forEach(btn => {
+      btn._locked = false;
+
+      btn.addEventListener("click", async () => {
+        if (btn._locked) return;
+        btn._locked = true;
+
+        btn.classList.toggle("liked");
+        const postId = btn.dataset.postid;
+        console.log("ID du post cliqué :", postId);
+        const footer = btn.closest(".post").querySelector(".likes-count");
+        let likes = parseInt(footer.textContent);
+        let delta;
+        if (btn.classList.contains("liked")) {
+          likes++;
+          delta = 1;
+        } else {
+          likes--;
+          delta = -1;
+        }
+
+        footer.textContent = likes + " likes";
+        console.log('delta: ', delta,
+          'user: ', user._id,
+          'post: ', postId);
+        console.log({
+          hasLiked: btn.classList.contains("liked"),
+          footerText: footer.textContent,
+          parsedLikes: parseInt(footer.textContent)
         });
-    </script>
-    <%- include('../partials/footer')%>
+        const url = 'posts/like';
+        await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              delta,
+              user: user._id,
+              post: postId
+            })
+          })
+          .then(res => res.json())
+          .then(data => {
+            console.log(data);
+            console.log('nb_likes: ', data.nb_likes);
+            footer.textContent = data.nb_likes + ' likes';
+        })
+          .catch(err => {
+            console.error(err);
+            // 🔄 rollback si erreur serveur
+            btn.classList.toggle("liked");
+            footer.textContent = (likes - delta) + " likes";
+
+          })
+          .finally(() => {
+            btn._locked = false; // 🔓 réouverture du cadenas
+            //window.location.href='/posts';
+          });
+      });
+    });
+  }
+  //like();
+  window.addEventListener("DOMContentLoaded", like);
+</script>
+<%- include('../partials/footer')%>

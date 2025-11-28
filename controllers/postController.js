@@ -1,5 +1,5 @@
 const PostService = require('../services/postService');
-
+const Like = require("../models/Like");
 exports.feed = async (req, res) => {
     //console.log('passport session:', req.session.passport);
     //console.log('user:', req.user);
@@ -64,3 +64,40 @@ exports.updatePost = async (req, res) => {
         req.flash("error", "Erreur lors de la mise à jour du post.")
     res.redirect("/posts");
 }
+
+exports.likes = async (req, res) => {
+    try {
+        console.log('body: ', req.body);
+        const { delta, post, user } = req.body;
+        if (delta == 1) {
+            const like = await Like.create({ post, user });
+            await PostService.updatePost(post, {
+                $push: { likes: like._id }
+            });
+        }
+        else {
+            const like = await Like.findOne({ user, post });
+
+            if (like) {
+                await Like.deleteOne({ _id: like._id });
+                await PostService.updatePost(post, {
+                    $pull: { likes: like._id }
+                });
+            }
+        }
+        const nb_likes = await Like.countDocuments({ post: post });
+        res.status(200).json({
+            success: true,
+            nb_likes: nb_likes,
+            post,
+            user
+        });
+    }
+    catch(err){
+        console.error(err);
+        res.status(500).json({
+            success: false, 
+            error: err.message
+        });
+    }
+};

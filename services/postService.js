@@ -22,11 +22,15 @@ class PostService {
     }
 
     static async updatePost(id, data) {
-        return await Post.findByIdAndUpdate(id, data, { new: true });
+        return await Post.findByIdAndUpdate(id, data, { new: true }).lean();// transforme le doc en objet json pur serialisable
     }
 
     static async deletedPost(id) {
         return await Post.findByIdAndDelete(id);
+    }
+
+    static async createLike(data){
+        return await Like.create(data);
     }
 }
 
