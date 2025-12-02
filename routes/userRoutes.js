@@ -14,13 +14,15 @@ router.get('/', async (req, res) => {
 });
 
 router.get('/discover', async (req, res) => {
-    const users = await User.getAllUsers();
+    //const currentUserId = req.body.userId;
+    const usersWithStatus = await User.getAllUsersForDiscover(req.user._id);
     res.render('users/discover', {
         title: 'Discover', 
-        users
+        usersWithStatus
     });
 });
 
+router.post('/follower/add', userController.toggleFollow);
 
 router.get('/profile/:id', (req, res) => res.render('users/profile', {title: 'Profile'}));
 router.get("/:id", authMiddleware, userController.profile);

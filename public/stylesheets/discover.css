@@ -1,0 +1,141 @@
+:root {
+    --bg: #f8f9fb;
+    --card-bg: #fff;
+    --text: #222;
+    --subtext: #666;
+    --border: #e5e5e5;
+    --primary: #000;
+    --radius: 14px;
+    --transition: 0.25s ease;
+    --font: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 16px 24px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 20px;
+}
+
+#discover-title {
+    max-width: 900px;
+    margin: 30px auto;
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+#discover-title h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+#discover-list {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.user-card {
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.user-card:last-child {
+    border-bottom: none;
+}
+
+.user-info {
+    display: flex;
+    gap: 14px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #cfd3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    color: #fff;
+    font-size: 20px;
+}
+
+.details h3 {
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.details .username {
+    color: var(--subtext);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.details .bio {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.stats {
+    font-size: 13px;
+    color: var(--subtext);
+}
+
+.follow-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.follow-btn:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+    .user-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .follow-btn {
+        align-self: flex-start;
+    }
+}

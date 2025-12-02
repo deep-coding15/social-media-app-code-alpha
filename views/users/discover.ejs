@@ -1,200 +1,88 @@
 <%- include('../partials/head'); %>
+<link rel="stylesheet" href="/stylesheets/discover.css">
 
-  <style>
-    :root {
-      --bg: #f8f9fb;
-      --card-bg: #fff;
-      --text: #222;
-      --subtext: #666;
-      --border: #e5e5e5;
-      --primary: #000;
-      --radius: 14px;
-      --transition: 0.25s ease;
-      --font: 'Inter', sans-serif;
-    }
+<section id="discover-title">
+  <h2>Découvrir</h2>
+  <p>Trouvez de nouvelles personnes à suivre</p>
+</section>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: var(--font);
-    }
+<section id="discover-list">
+  <% if(!Array.isArray(usersWithStatus)) { %>
+  <span>Pas d'utilisateurs inscrits.</span>
+  <% } else { 
+    usersWithStatus.forEach(u => { %>
+  <div class="user-card" data-userid="<%= user._id %>" data-targetId="<%= u._id %>">
+    <div class="user-info">
+      <div class="avatar"><%= u.firstname.charAt(0) %><%= u.lastname.charAt(0) %> </div>
+      <div class="details">
+        <h3><%= u.firstname %> <%= u.firstname %></h3>
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-    }
+        <p class="bio"><%= u.description %></p>
 
-    header {
-      padding: 16px 24px;
-      background: var(--card-bg);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 {
-      font-size: 20px;
-    }
-
-    #discover-title {
-      max-width: 900px;
-      margin: 30px auto;
-      background: var(--card-bg);
-      padding: 24px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-
-    #discover-title h2 {
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-
-    #discover-list {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      padding: 0;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-    }
-
-    .user-card {
-      padding: 22px 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .user-card:last-child {
-      border-bottom: none;
-    }
-
-    .user-info {
-      display: flex;
-      gap: 14px;
-    }
-
-    .avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #cfd3ff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: 600;
-      color: #fff;
-      font-size: 20px;
-    }
-
-    .details h3 {
-      font-size: 16px;
-      margin-bottom: 2px;
-    }
-
-    .details .username {
-      color: var(--subtext);
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-
-    .details .bio {
-      font-size: 14px;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .stats {
-      font-size: 13px;
-      color: var(--subtext);
-    }
-
-    .follow-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-    }
-
-    .follow-btn:hover {
-      opacity: 0.85;
-    }
-
-    @media (max-width: 640px) {
-      .user-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .follow-btn {
-        align-self: flex-start;
-      }
-    }
-  </style>
+      </div>
+    </div>
+    <% if(!u.isFollowing) {%>
+      <button class="follow-btn"><span>👤+</span> Suivre</button>
+      <% } else { %>
+      <button class="follow-btn"><span>✔️</span> Suivi</button>
+        <% } %>
+  </div>
+  <% }) %>
+  <% } %>
+</section>
 
 
-  <section id="discover-title">
-    <h2>Découvrir</h2>
-    <p>Trouvez de nouvelles personnes à suivre</p>
-  </section>
+<script>
+  const usersWithStatus = <%- JSON.stringify(usersWithStatus || []) %>;
+  console.log(usersWithStatus);
 
-  <section id="discover-list"></section>
+  document.querySelectorAll('.follow-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+
+      const follow = btn.closest('.user-card');
+      const userId = follow.dataset.userid;
+      const targetId = follow.dataset.targetid;
+
+      fetch('/users/follower/add', {
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            userId,
+            targetId
+          })
+        })
+        .then(res => res.json())
+        .then(data => {
+          console.log(data);
+          btn.innerHTML = (data.status === "followed") ?  "<span>✔️</span> Suivi" : "<span>👤+</span> Suivre";
+          btn.classList.add('followed');
+        })
+        .catch(e => {
+          console.error(e);
+        })
+    });
+    //follow.style.display = 'none';
+  });
 
 
-  <script>
-    const users = <%- JSON.stringify(users || []) %>;
 
-    /* const users = [
-      {
-        name: "Lucas Martin",
-        username: "@lucasmartin",
-        bio: "Designer UI/UX | Créatif | Toujours à la recherche de nouvelles inspirations 🪴",
-        followers: 3,
-        following: 3
-      },
-      {
-        name: "Sophie Bernard",
-        username: "@sophiebernard",
-        bio: "Chef de projet digital | Voyageuse 🌍 | Passionnée de photographie 📸",
-        followers: 3,
-        following: 3
-      },
-      {
-        name: "Thomas Petit",
-        username: "@thomaspetit",
-        bio: "Développeur Full Stack | Gamer 🎮 | Amateur de musique électronique",
-        followers: 4,
-        following: 4
-      },
-      {
-        name: "Emma Rousseau",
-        username: "@emmarousseau",
-        bio: "Product Manager | Tech enthusiast | Amoureuse des animaux 🐕",
-        followers: 4,
-        following: 3
-      }
-    ];
- */
-    /* console.log(users); */
-    const list = document.getElementById("discover-list");
+  /* {
+          name: "Lucas Martin",
+          username: "@lucasmartin",
+          bio: "Designer UI/UX | Créatif | Toujours à la recherche de nouvelles inspirations 🪴",
+          followers: 3,
+          following: 3
+        } */
 
-    users.forEach(u => {
-      const card = document.createElement("div");
-      card.className = "user-card";
+  const list = document.getElementById("discover-list");
 
-      card.innerHTML = `
+  /* usersWithStatus.forEach(u => {
+    const card = document.createElement("div");
+    card.className = "user-card";
+
+    card.innerHTML = `
         <div class="user-info">
           <div class="avatar">${u.firstname.charAt(0)} ${u.lastname}</div>
           <div class="details">
@@ -204,15 +92,16 @@
             
           </div>
         </div>
-        <button class="follow-btn"><span>👤+</span> Suivre</button>
+        <button class="follow-btn" data-userId=${u._id}><span>👤+</span> Suivre</button>
       `;
-      /* 
-        <p class="username">${u.username}</p>
-        <p class="bio">${u.bio}</p>
-        <p class="stats">${u.followers} abonnés ${u.following} abonnements</p> 
-      */
-      list.appendChild(card);
-    });
-  </script>
+     */
+  /* 
+      <p class="username">${u.username}</p>
+      <p class="bio">${u.bio}</p>
+      <p class="stats">${u.followers} abonnés ${u.following} abonnements</p> 
+    * /
+    list.appendChild(card); 
+  });*/
+</script>
 
 <%- include('../partials/footer'); %>
