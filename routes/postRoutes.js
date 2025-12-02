@@ -10,8 +10,8 @@ const upload = multer({ storage: multer.memoryStorage(), dest: '/uploads' });
 router.get("/", postController.feed);
 router.get("/create", (req, res) => res.render('posts/create', { title: "SocialApp - Créer une publication" }));
 router.post("/create", upload.any(), postController.createPost);
-
 router.post('/like', postController.likes);
+router.post('/comment/add', postController.addComment);
 
 /* router.post('/create', upload.any(), (req, res) => {
   console.log("BODY:", req.body);  // -> { owner: 'xxx', message: 'yyy' }

@@ -13,12 +13,22 @@ class PostService {
         return await Post.findById(id);
     }
 
-    static async findAllPosts(){
+    static async findAllPosts() {
         return await Post.find();
     }
 
-    static async findAllPostsWithDetails(){
-        return await Post.find().populate('owner').populate('attachs').populate("comments").populate("likes");
+    static async findAllPostsWithDetails() {
+        return await Post.find()
+            .populate('owner')
+            .populate({
+                path: "comments",
+                populate: {
+                    path: "author",
+                    select: "firstname lastname"                    
+                }
+            })
+            .populate("likes")
+            .populate('attachs');
     }
 
     static async updatePost(id, data) {
@@ -29,7 +39,7 @@ class PostService {
         return await Post.findByIdAndDelete(id);
     }
 
-    static async createLike(data){
+    static async createLike(data) {
         return await Like.create(data);
     }
 }

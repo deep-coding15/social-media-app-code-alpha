@@ -1,10 +1,9 @@
 <link rel="stylesheet" href="/stylesheets/feed.css">
 <%- include('../partials/head') %>
 
-<!-- Affiche l'objet user complet à des fins de débogage si nécessaire -->
-<pre><% /* JSON.stringify(user, null, 2) */ %></pre>
-
-
+<script>
+  console.log(<%- JSON.stringify(posts) %>);
+</script>
 <div class="container">
 
   <div class="feed-header">
@@ -13,8 +12,8 @@
   </div>
   <%- console.log(posts);%>
   <% posts.forEach(post=> { %>
-  <!-- POST 1 -->
-  <div class="post">
+
+  <div class="post" data-postid="<%= post._id %>">
     <div class="post-header">
       <div class="avatar">L</div>
       <div>
@@ -42,97 +41,220 @@
         <%= likeCount %> likes
       </span>
       <% const commentCount=Array.isArray(post.comments) ? post.comments.length : 0; %>
-      <span>
-        <%= commentCount %> commentaires
+      <span class="toggle-comment toggle-trigger">
+        <%= commentCount %>
+        commentaires
       </span>
     </div>
 
     <div class="actions">
-      <div class="action-btn like-btn <%= post.likes.some(l => l.user.equals(user._id)) ? 'liked' : '' %>" data-postid="<%= post._id %>">
+      <div class="action-btn like-btn <%= Array.isArray(post.likes) && post.likes.some(l => l.user && (l.user.toString ? l.user.toString() : l.user) == (user?._id || '')) ? 'liked' : '' %>" data-postid="<%= post._id %>">
         ❤️ J'aime
       </div>
 
-<!--       <div class="action-btn like-btn" data-postId="<%=post._id%>">❤️ J'aime</div>
- -->      <div class="action-btn">💬 Commenter</div>
+      <div class="action-btn comment-btn">💬 Commenter</div>
     </div>
-  </div>
 
-  <% }); %>
+    <!-- Liste des commentaires -->
+    <div class="comments comments-area" style="border: 1px solid #ccc; padding: 10px;">
+      <% if(!Array.isArray(post.comments) || post.comments.length === 0) { %>
+      <span class="no-comments">No comments now. Write the first comment ! </span>
+      <% } else { %>
+      <% post.comments.forEach(comment => { %>
+      <div class="comment">
+        <div class="avatar">M</div>
+        <div class="comment-content">
+          <% if(!comment) {%>
+          <span class="no-comments">No comments now! </span>
+          <% } %>
+          <strong>
+            <% if(comment.author)  { %>
+            <%= comment.author.firstname %> <%= comment.author.lastname %>
+            <%}%>  
+          </strong>
+          <% if(comment.contenu)  { %>
+            <%= comment.contenu %>
+            <%}%>  
+         
+        </div>
+      </div>
+      <% }); %>
+            <% } %>
+        </div>
 
-</div>
-<style>
-  .like-btn.liked {
-    color: #1877f2;
-  }
-</style>
-<script>
-  const user = <%- JSON.stringify(user) %>;
+        <!-- Champ pour écrire -->
+        <div class="comment-input">
+          <textarea class="comment-text" placeholder="Écrivez un commentaire..."></textarea>
+          <button class="add-comment-btn">➤</button>
+        </div>
 
-  // Gestion du bouton J’aime
-  async function like() {
-    document.querySelectorAll(".like-btn").forEach(btn => {
-      btn._locked = false;
+      </div>
 
-      btn.addEventListener("click", async () => {
-        if (btn._locked) return;
-        btn._locked = true;
 
-        btn.classList.toggle("liked");
-        const postId = btn.dataset.postid;
-        console.log("ID du post cliqué :", postId);
-        const footer = btn.closest(".post").querySelector(".likes-count");
-        let likes = parseInt(footer.textContent);
-        let delta;
-        if (btn.classList.contains("liked")) {
-          likes++;
-          delta = 1;
-        } else {
-          likes--;
-          delta = -1;
-        }
+      <% }); %>
 
-        footer.textContent = likes + " likes";
-        console.log('delta: ', delta,
-          'user: ', user._id,
-          'post: ', postId);
-        console.log({
-          hasLiked: btn.classList.contains("liked"),
-          footerText: footer.textContent,
-          parsedLikes: parseInt(footer.textContent)
-        });
-        const url = 'posts/like';
-        await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              delta,
-              user: user._id,
-              post: postId
-            })
-          })
-          .then(res => res.json())
-          .then(data => {
-            console.log(data);
-            console.log('nb_likes: ', data.nb_likes);
-            footer.textContent = data.nb_likes + ' likes';
-        })
-          .catch(err => {
-            console.error(err);
-            // 🔄 rollback si erreur serveur
-            btn.classList.toggle("liked");
-            footer.textContent = (likes - delta) + " likes";
+    </div>
 
-          })
-          .finally(() => {
-            btn._locked = false; // 🔓 réouverture du cadenas
-            //window.location.href='/posts';
-          });
+    <script>
+      const user = <%- JSON.stringify(user || {}) %>;
+
+      // initialisation quand le DOM est prêt
+      window.addEventListener('DOMContentLoaded', () => {
+        initLikes();
+        initToggleComments();
+        initAddCommentButtons();
       });
-    });
-  }
-  //like();
-  window.addEventListener("DOMContentLoaded", like);
-</script>
-<%- include('../partials/footer')%>
+
+      // ========== Likes ==========
+      function initLikes() {
+        document.querySelectorAll('.like-btn').forEach(btn => {
+          btn._locked = false;
+          btn.addEventListener('click', async () => {
+            if (btn._locked) return;
+            btn._locked = true;
+
+            const postId = btn.dataset.postid;
+            const postEl = btn.closest('.post');
+            const footerLikes = postEl.querySelector('.likes-count');
+
+            // parseInt prudent
+            let current = parseInt((footerLikes.textContent || '0').trim(), 10) || 0;
+            let isNowLiked = !btn.classList.contains('liked');
+            // toggle UI immediately
+            btn.classList.toggle('liked', isNowLiked);
+            let newCount = isNowLiked ? current + 1 : Math.max(0, current - 1);
+            footerLikes.textContent = newCount + ' likes';
+
+            const delta = isNowLiked ? 1 : -1;
+            try {
+              const res = await fetch('/posts/like', { // met le slash si nécessaire
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  delta,
+                  user: user._id,
+                  post: postId
+                })
+              });
+              const data = await res.json();
+              if (data && typeof data.nb_likes !== 'undefined') {
+                footerLikes.textContent = data.nb_likes + ' likes';
+              } else {
+                // rollback si réponse inattendue
+                btn.classList.toggle('liked', !isNowLiked);
+                footerLikes.textContent = current + ' likes';
+              }
+            } catch (err) {
+              console.error('Like error', err);
+              // rollback on error
+              btn.classList.toggle('liked', !isNowLiked);
+              footerLikes.textContent = current + ' likes';
+            } finally {
+              btn._locked = false;
+            }
+          });
+        });
+      }
+
+      // ========== Toggle comments (par post) ==========
+      function initToggleComments() {
+        document.querySelectorAll('.toggle-comment').forEach(toggle => {
+          toggle.addEventListener('click', () => {
+            const post = toggle.closest('.post');
+            if (!post) return;
+            const commentsArea = post.querySelector('.comments');
+            if (!commentsArea) return;
+            commentsArea.classList.toggle('shown');
+          });
+        });
+
+        // Optionnel : bouton "commenter" ouvre juste la zone de commentaire
+        document.querySelectorAll('.comment-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const post = btn.closest('.post');
+            const commentArea = post.querySelector('.comment-input');
+            //const commentsArea = post.querySelector('.comments');
+            const textarea = post.querySelector('.comment-text');
+            if (commentArea) commentArea.classList.toggle('flex');
+            //if (commentsArea) commentsArea.classList.add('shown');
+            if (textarea) textarea.focus();
+          });
+        });
+      }
+
+      // ========== Add comment (local append + example POST) ==========
+      function initAddCommentButtons() {
+        document.querySelectorAll('.add-comment-btn').forEach(button => {
+          button.addEventListener('click', async (e) => {
+            const post = button.closest('.post');
+            const textarea = post.querySelector('.comment-text');
+            const commentsArea = post.querySelector('.comments');
+            if (!textarea || !commentsArea) return;
+            const text = textarea.value.trim();
+            if (!text) return;
+
+            // UI immediate
+            const newCommentEl = document.createElement('div');
+            newCommentEl.className = 'comment';
+            const initial = (user && user.firstname) ? user.firstname.charAt(0) : 'V';
+            const ownerName = (user && (user.firstname || user.lastname)) ? (user.firstname || user.lastname) : 'Vous';
+            newCommentEl.innerHTML = `
+          <div class="avatar">${initial}</div>
+          <div class="comment-content"><strong>${ownerName}</strong> ${escapeHtml(text)}</div>
+        `;
+            // si pas de commentaires existants, supprime le message "Aucun commentaire"
+            const noComments = commentsArea.querySelector('.no-comments');
+            if (noComments) noComments.remove();
+            commentsArea.appendChild(newCommentEl);
+            textarea.value = '';
+
+            //mmise a jour du compteur
+            const commentCounter = post.querySelector(".toggle-comment");
+            if (commentCounter) {
+              let current = parseInt(commentCounter.textContent) || 0;
+              commentCounter.textContent = (current + 1) + ' commentaires'
+            }
+
+            // Optionnel : envoi au serveur (décommenter et adapter)
+            try {
+              const res = await fetch('/posts/comment/add', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  post: post.dataset.postid,
+                  user: user._id,
+                  text
+                }),
+              });
+              const data = await res.json();
+              //post.querySelector('toggle-comment').textContent = data.nb_comments + ' commentaires';
+              //console.log(data);
+              // tu peux mettre à jour le commentaire ajouté avec l'ID renvoyé, timestamp, etc.
+
+            } catch (err) {
+              console.error('Erreur ajout commentaire', err);
+              // TODO: rollback si besoin
+            }
+          });
+        });
+      }
+
+
+
+      // utilitaire simple pour échapper HTML (évite XSS)
+      function escapeHtml(unsafe) {
+        return unsafe
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+    </script>
+
+
+    <%- include('../partials/footer')%>

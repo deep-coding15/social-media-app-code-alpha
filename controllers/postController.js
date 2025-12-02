@@ -1,5 +1,7 @@
 const PostService = require('../services/postService');
 const Like = require("../models/Like");
+const Comment = require('../models/Comment');
+
 exports.feed = async (req, res) => {
     //console.log('passport session:', req.session.passport);
     //console.log('user:', req.user);
@@ -101,3 +103,21 @@ exports.likes = async (req, res) => {
         });
     }
 };
+
+exports.addComment = async (req, res) => {
+    const {post, user, text} = req.body;
+    if(!post || !user || !text){
+        res.status(400).json({ "mesage": 'Erreur client...'});
+    }
+
+    const comment = await Comment.create({contenu: text, author: user, post});
+    await PostService.updatePost(post, {
+        $push: { comments: comment._id }
+    });
+    if(!comment) {
+        res.status(500).json({"message": "Erreur serveur..."});
+    }
+    const nb_comments = Comment.countDocuments();
+
+    res.status(201).json({"message": "Commentaire crée avec succès", comment, user, nb_comments});
+}

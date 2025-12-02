@@ -5,6 +5,7 @@ const userSchema = new mongoose.Schema({
     firstname: String,
     lastname: String,
     username: {type: String, unique: true},
+    avatar: {type: String},
     description: String,
     email: {'type': 'String', unique: true},
     password: String, //bcrypt hashed password
@@ -23,4 +24,11 @@ userSchema.methods.verifyPassword = function (password) {
   return bcrypt.compare(password, this.password);
 };
 
+userSchema.method.createAvatar = function(firstname, lastname) {
+  if(!lastname && !firstname){
+    this.avatar = 'U';
+    return;
+  } 
+  this.avatar = firstname[0] + lastname[0];
+}
 module.exports = mongoose.model("User", userSchema);
